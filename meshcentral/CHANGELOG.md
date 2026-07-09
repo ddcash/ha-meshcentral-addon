@@ -4,6 +4,17 @@
 
 ### Added
 
+- **Reverse proxy / tunnel options** — makes MeshCentral fully usable behind Cloudflare Tunnel, NGINX Proxy Manager, Traefik, etc.:
+  - `alias_port` — the publicly visible HTTPS port (e.g. `443` behind Cloudflare Tunnel). Without it, agent installers point at port 4430 and agents behind a proxy can never connect.
+  - `agent_alias_port` / `agent_alias_dns` — same aliasing for the dedicated agent port
+  - `agent_pong` / `browser_pong` — WebSocket keepalive intervals; needed behind proxies that drop idle connections (Cloudflare: ~100 s)
+- `minify` — serve reduced-size web pages
+- `config_override` — advanced: raw JSON object deep-merged on top of the generated config.json as the last step, making **every** MeshCentral setting reachable even without a dedicated add-on option
+
+### Documentation
+
+- New "Recipe: Cloudflare Tunnel" section in DOCS with the full working configuration (tls_offload + alias_port + agent_pong + fresh installers)
+- README Cloudflare Tunnel section corrected — the previous instructions produced a setup where the web UI works but agents cannot connect
 - **OIDC single sign-on** — log in to MeshCentral with an OpenID Connect identity provider (Authentik, Authelia, Keycloak, Pocket ID, …). New options: `oidc_enabled`, `oidc_issuer`, `oidc_client_id`, `oidc_client_secret`, `oidc_callback_url` (optional, defaults to `https://<host>/auth-oidc-callback`), `oidc_new_accounts`. Disabled by default.
 - `plugins` — enable the MeshCentral plugin system. Adds a **Plugins** tab under **My Server** where administrators can install, update and remove plugins. Installed plugins are stored under `/data/meshcentral-data/plugins` and persist across restarts, updates and backups. Disabled by default.
 
